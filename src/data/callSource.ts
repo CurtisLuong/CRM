@@ -39,6 +39,7 @@ const LEAVE_WINDOW = 15_000;
 export function installCallSource(
   account: RepositoryAccount,
   onPending: (customerId: string, attempt?: CallAttempt, estimateSec?: number) => void,
+  options: { syncOnStart?: boolean } = {},
 ): CallSource {
   const host = window as BridgeWindow;
   const repo = account.customers;
@@ -190,6 +191,8 @@ export function installCallSource(
   const bridge = { ingest, sync };
   const previousBridge = host.CRMCalls;
   host.CRMCalls = bridge;
+  // Android hay tắt hẳn app: mở lại từ đầu không có sự kiện "quay lại", nên quét nhật ký ngay khi mở.
+  if (options.syncOnStart && deviceFetcher()) void sync();
   return {
     ingest,
     sync,
