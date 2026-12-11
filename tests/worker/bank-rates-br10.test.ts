@@ -536,6 +536,7 @@ describe('BR-10 Lead: cả trang thật (menu, tiêu đề, sapo, nhiều đoạ
 
 describe('drift chỉ so với số còn mới (log 15/11: BIDV 9% bị số NOXH 6,5% ngày 15/10 chặn)', () => {
   it('số trước quá 14 ngày không chặn; trong 14 ngày vẫn chặn', async () => {
+    // @ts-expect-error Worker source is JavaScript.
     const { exceedsDrift } = await import('../../worker/bank-rates-extract.js');
     const row = { kind: 'loan', bank_code: 'bidv', promo_rate: 9, published_on: '2026-11-15' };
     expect(exceedsDrift(row, { kind: 'loan', promo_rate: 6.5, published_on: '2026-10-15' })).toBe(false);
@@ -547,8 +548,10 @@ describe('drift chỉ so với số còn mới (log 15/11: BIDV 9% bị số NOX
 
 describe('ô có số nguồn quá 14 ngày vẫn tính thiếu dù đọc lại trong ngày (log 15/11)', () => {
   it('BIDV vay ghi lại hôm nay từ bài 15/10 → Worker vẫn tìm ô đó', async () => {
+    // @ts-expect-error Worker source is JavaScript.
     const { runBankRates } = await import('../../worker/bank-rates.js');
     const now = new Date('2026-11-15T05:00:00Z');
+    // @ts-expect-error Worker source is JavaScript.
     const rows = (await import('../../worker/bank-rates-config.js')).BANK_SOURCES.flatMap((bank: { code: string }) =>
       ['loan', 'deposit'].map((kind) => ({
         bank_code: bank.code,
