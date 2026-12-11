@@ -160,7 +160,7 @@ export function QuickActionsHost({
         estimateSec,
       });
     };
-    const bridge = installCallSource(account, onPending);
+    const bridge = installCallSource(account, onPending, { syncOnStart: true });
     source.current = bridge;
     return () => {
       bridge.dispose();
